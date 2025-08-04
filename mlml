@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동물 분류 게임</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Dongle:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Jua', sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill-opacity='0.2'%3E%3C!-- 고양이 --%3E%3Cpath fill='%23FFC0CB' d='M80 80c-15 0-25 10-25 25s10 25 25 25c5 0 10-2 14-5 2 7 8 12 16 12s14-5 16-12c4 3 9 5 14 5 15 0 25-10 25-25s-10-25-25-25c-5 0-10 2-14 5-2-7-8-12-16-12s-14 5-16 12c-4-3-9-5-14-5zm0 8c8 0 15 4 19 10-1 2-1 5-1 7 0 2 0 5 1 7-4 6-11 10-19 10-9 0-17-8-17-17s8-17 17-17zm50 0c9 0 17 8 17 17s-8 17-17 17c-8 0-15-4-19-10 1-2 1-5 1-7 0-2 0-5-1-7 4-6 11-10 19-10zm-25 10c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9z'/%3E%3C!-- 토끼 --%3E%3Cpath fill='%23AED6F1' d='M250 80c-15 0-25 10-25 25s10 25 25 25 25-10 25-25-10-25-25-25zm-10 8c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm20 0c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm-10 25c7 0 13 5 13 12s-6 12-13 12-13-5-13-12 6-12 13-12z'/%3E%3C!-- 개구리 --%3E%3Cpath fill='%23ABEBC6' d='M420 80c-15 0-25 10-25 25s10 25 25 25 25-10 25-25-10-25-25-25zm-12 8c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm24 0c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm-12 20c8 0 15 4 15 9s-7 9-15 9-15-4-15-9 7-9 15-9z'/%3E%3C!-- 곰 --%3E%3Cpath fill='%23D7BDE2' d='M80 250c-15 0-25 10-25 25s10 25 25 25 25-10 25-25-10-25-25-25zm-12 8c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm24 0c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm-12 20c8 0 15 4 15 9s-7 9-15 9-15-4-15-9 7-9 15-9z'/%3E%3C!-- 거북이 --%3E%3Cpath fill='%23F9E79F' d='M250 250c-15 0-25 10-25 25s10 25 25 25 25-10 25-25-10-25-25-25zm0 8c10 0 17 7 17 17s-7 17-17 17-17-7-17-17 7-17 17-17zm-8 5c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3zm16 0c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3z'/%3E%3C!-- 강아지 --%3E%3Cpath fill='%23F5CBA7' d='M420 250c-15 0-25 10-25 25s10 25 25 25 25-10 25-25-10-25-25-25zm-12 8c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm24 0c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9zm-12 20c8 0 15 4 15 9s-7 9-15 9-15-4-15-9 7-9 15-9z'/%3E%3C!-- 코끼리 --%3E%3Cpath fill='%23D2B4DE' d='M80 420c-15 0-25 10-25 25s10 25 25 25 25-10 25-25-10-25-25-25zm0 8c10 0 17 7 17 17s-7 17-17 17-17-7-17-17 7-17 17-17zm-5 5c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3zm10 0c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3zm-20 15c0 0 5 10 15 10s15-10 15-10c-5 5-10 7-15 7s-10-2-15-7z'/%3E%3C!-- 물고기 --%3E%3Cpath fill='%23A3E4D7' d='M250 420c-15 0-25 10-25 25s10 25 25 25 25-10 25-25-10-25-25-25zm0 8c10 0 17 7 17 17s-7 17-17 17-17-7-17-17 7-17 17-17zm-5 5c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3zm10 0c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3z'/%3E%3C!-- 나비 --%3E%3Cpath fill='%23FAD7A0' d='M420 420c-15 0-25 10-25 25s10 25 25 25 25-10 25-25-10-25-25-25zm0 8c10 0 17 7 17 17s-7 17-17 17-17-7-17-17 7-17 17-17zm-15 12c5 5 10 8 15 8s10-3 15-8c-5 10-10 15-15 15s-10-5-15-15z'/%3E%3C!-- 뱀 --%3E%3Cpath fill='%23ABEBC6' d='M150 150c0 0 10-10 20 0s10 20 0 30-20 10-30 0-10-20 0-30 20-10 30 0'/%3E%3C!-- 악어 --%3E%3Cpath fill='%23F5CBA7' d='M350 150c-10-10-20-10-30 0s-10 20 0 30 20 10 30 0 10-20 0-30zm-15 5c2 0 5 2 5 5s-3 5-5 5-5-2-5-5 3-5 5-5zm15 0c2 0 5 2 5 5s-3 5-5 5-5-2-5-5 3-5 5-5z'/%3E%3C!-- 도롱뇽 --%3E%3Cpath fill='%23D7BDE2' d='M150 350c-10-10-20-10-30 0s-10 20 0 30 20 10 30 0 10-20 0-30zm-15 5c2 0 5 2 5 5s-3 5-5 5-5-2-5-5 3-5 5-5zm15 0c2 0 5 2 5 5s-3 5-5 5-5-2-5-5 3-5 5-5z'/%3E%3C!-- 두꺼비 --%3E%3Cpath fill='%23AED6F1' d='M350 350c-10-10-20-10-30 0s-10 20 0 30 20 10 30 0 10-20 0-30zm-15 5c2 0 5 2 5 5s-3 5-5 5-5-2-5-5 3-5 5-5zm15 0c2 0 5 2 5 5s-3 5-5 5-5-2-5-5 3-5 5-5z'/%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.4;
+            z-index: -1;
+        }
+        
+        .game-title {
+            font-family: 'Dongle', sans-serif;
+            font-weight: 700;
+            font-size: 5rem;
+            text-shadow: 3px 3px 0 #FF9AA2, 
+                         -1px -1px 0 #FFB7B2, 
+                         2px -2px 0 #FFDAC1, 
+                         -2px 2px 0 #E2F0CB, 
+                         1px 3px 0 #B5EAD7;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #FF9AA2, #FFB7B2, #FFDAC1, #E2F0CB, #B5EAD7, #C7CEEA);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 6s ease infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .game-subtitle {
+            font-family: 'Gaegu', cursive;
+            font-size: 1.8rem;
+            color: #6c5ce7;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .draggable {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .draggable:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+        
+        .draggable.dragging {
+            opacity: 0.8;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .bucket {
+            transition: background-color 0.3s, transform 0.2s;
+            min-height: 220px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .bucket::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            border-radius: 20px 20px 0 0;
+            z-index: 0;
+        }
+        
+        .bucket-title {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .bucket-items {
+            position: relative;
+            z-index: 1;
+        }
+        
+        #mammals {
+            background-color: #ffebee;
+            border: none;
+            box-shadow: 0 6px 16px rgba(255, 105, 180, 0.2);
+            clip-path: polygon(
+                0% 0%, 
+                100% 0%, 
+                100% 85%, 
+                85% 100%, 
+                0% 100%
+            );
+        }
+        
+        #mammals::before {
+            background-color: #ffcdd2;
+        }
+        
+        #mammals::after {
+            content: '🐾';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 24px;
+            opacity: 0.5;
+        }
+        
+        #reptiles {
+            background-color: #e8f5e9;
+            border: none;
+            box-shadow: 0 6px 16px rgba(76, 175, 80, 0.2);
+            clip-path: polygon(
+                15% 0%,
+                100% 0%,
+                100% 100%,
+                0% 100%,
+                0% 15%
+            );
+        }
+        
+        #reptiles::before {
+            background-color: #c8e6c9;
+        }
+        
+        #reptiles::after {
+            content: '🦎';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 24px;
+            opacity: 0.5;
+        }
+        
+        #amphibians {
+            background-color: #e3f2fd;
+            border: none;
+            box-shadow: 0 6px 16px rgba(33, 150, 243, 0.2);
+            clip-path: polygon(
+                0% 0%,
+                100% 0%,
+                100% 100%,
+                15% 100%,
+                0% 85%
+            );
+        }
+        
+        #amphibians::before {
+            background-color: #bbdefb;
+        }
+        
+        #amphibians::after {
+            content: '💧';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 24px;
+            opacity: 0.5;
+        }
+        
+        .bucket.drag-over {
+            background-color: rgba(255, 255, 255, 0.7) !important;
+            transform: scale(1.02);
+        }
+        
+        .animal-item {
+            transition: all 0.3s ease;
+            font-family: 'Jua', sans-serif;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background: white;
+            border: 3px solid transparent;
+            position: relative;
+        }
+        
+        .animal-item.correct {
+            border: 4px solid #48bb78;
+            background-color: rgba(72, 187, 120, 0.1);
+        }
+        
+        .animal-item.correct::after {
+            content: '✓';
+            position: absolute;
+            top: -10px;
+            right: -5px;
+            background-color: #48bb78;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .animal-item.incorrect {
+            border: 4px solid #f56565;
+            background-color: rgba(245, 101, 101, 0.1);
+        }
+        
+        .animal-item.incorrect::after {
+            content: '✗';
+            position: absolute;
+            top: -10px;
+            right: -5px;
+            background-color: #f56565;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes correct-animation {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes incorrect-animation {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        .feedback {
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            font-family: 'Jua', sans-serif;
+        }
+        
+        .feedback.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: confetti-fall 3s ease-in-out forwards;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .animals-container-box {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+            font-family: 'Jua', sans-serif;
+            transform-origin: center;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-disabled:hover {
+            transform: none;
+        }
+        
+        .result-card {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .result-card.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .progress-container {
+            position: relative;
+            height: 30px;
+            background-color: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4c1d95, #6d28d9, #8b5cf6);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .animal-item.graded {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.2); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- 헤더 -->
+        <header class="text-center mb-8">
+            <h1 class="game-title mb-2">동물 분류 게임</h1>
+            <p class="game-subtitle">동물들을 올바른 분류에 드래그해서 넣어보세요!</p>
+        </header>
+
+        <!-- 게임 컨테이너 -->
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- 동물 목록 -->
+            <div class="lg:w-1/3 animals-container-box p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center mb-4 text-indigo-800" style="font-family: 'Gaegu', cursive;">분류할 동물</h2>
+                <div id="animals-container" class="grid grid-cols-2 gap-5 justify-items-center">
+                    <!-- 동물들은 자바스크립트로 추가됩니다 -->
+                </div>
+            </div>
+
+            <!-- 분류 버킷 -->
+            <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div id="mammals" class="bucket p-4 shadow-lg">
+                    <h3 class="text-2xl font-bold text-center mb-3 text-pink-800 bucket-title" style="font-family: 'Gaegu', cursive;">포유류</h3>
+                    <div class="bucket-items flex flex-wrap gap-3 justify-center mt-2"></div>
+                </div>
+                <div id="reptiles" class="bucket p-4 shadow-lg">
+                    <h3 class="text-2xl font-bold text-center mb-3 text-green-800 bucket-title" style="font-family: 'Gaegu', cursive;">파충류</h3>
+                    <div class="bucket-items flex flex-wrap gap-3 justify-center mt-2"></div>
+                </div>
+                <div id="amphibians" class="bucket p-4 shadow-lg">
+                    <h3 class="text-2xl font-bold text-center mb-3 text-blue-800 bucket-title" style="font-family: 'Gaegu', cursive;">양서류</h3>
+                    <div class="bucket-items flex flex-wrap gap-3 justify-center mt-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 게임 컨트롤 -->
+        <div class="mt-8 bg-white bg-opacity-80 p-4 rounded-xl shadow-lg" style="border-radius: 20px; border: 3px dashed #9c64a6;">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-xl font-bold" style="font-family: 'Gaegu', cursive;">
+                    남은 동물: <span id="remaining-count" class="text-indigo-600">12</span>마리
+                </div>
+                <div class="flex gap-3">
+                    <button id="grade-btn" class="btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-full btn-disabled" style="box-shadow: 0 4px 0 #4338ca;">
+                        채점하기
+                    </button>
+                    <button id="reset-btn" class="btn bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-full" style="box-shadow: 0 4px 0 #d53f8c;">
+                        다시 시작
+                    </button>
+                </div>
+            </div>
+            <div id="feedback" class="feedback mt-4 p-3 rounded-lg text-center font-bold"></div>
+        </div>
+        
+        <!-- 결과 카드 (처음에는 숨겨져 있음) -->
+        <div id="result-card" class="result-card mt-8 p-6 hidden">
+            <h2 class="text-2xl font-bold text-center mb-4" style="font-family: 'Gaegu', cursive;">채점 결과</h2>
+            <div class="mb-4">
+                <div class="progress-container mb-2">
+                    <div id="score-bar" class="progress-bar" style="width: 0%"></div>
+                    <div class="progress-text">0%</div>
+                </div>
+                <div class="flex justify-between text-sm text-gray-600">
+                    <span>0%</span>
+                    <span>100%</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-green-100 p-3 rounded-lg">
+                    <p class="font-bold text-green-800">맞은 개수: <span id="correct-count">0</span>마리</p>
+                </div>
+                <div class="bg-red-100 p-3 rounded-lg">
+                    <p class="font-bold text-red-800">틀린 개수: <span id="incorrect-count">0</span>마리</p>
+                </div>
+            </div>
+            <div id="result-message" class="text-center text-lg font-bold p-3 rounded-lg bg-indigo-100 text-indigo-800">
+                결과 메시지
+            </div>
+            <div class="mt-4 text-center">
+                <button id="continue-btn" class="btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-full" style="box-shadow: 0 4px 0 #4338ca;">
+                    계속하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 동물 데이터 - 다양한 동물로 업데이트
+            const animals = [
+                { id: 1, name: '고양이', category: 'mammals', emoji: '🐱' },
+                { id: 2, name: '강아지', category: 'mammals', emoji: '🐶' },
+                { id: 3, name: '코끼리', category: 'mammals', emoji: '🐘' },
+                { id: 4, name: '토끼', category: 'mammals', emoji: '🐰' },
+                { id: 5, name: '뱀', category: 'reptiles', emoji: '🐍' },
+                { id: 6, name: '악어', category: 'reptiles', emoji: '🐊' },
+                { id: 7, name: '거북이', category: 'reptiles', emoji: '🐢' },
+                { id: 8, name: '이구아나', category: 'reptiles', emoji: '🦖' },
+                { id: 9, name: '개구리', category: 'amphibians', emoji: '🐸' },
+                { id: 10, name: '두꺼비', category: 'amphibians', emoji: '🦓' },
+                { id: 11, name: '도롱뇽', category: 'amphibians', emoji: '🐉' },
+                { id: 12, name: '아홀로틀', category: 'amphibians', emoji: '🦕' }
+            ];
+
+            // 게임 상태
+            let gameState = {
+                totalAnimals: animals.length,
+                remainingAnimals: animals.length,
+                classifiedAnimals: [],
+                graded: false
+            };
+
+            // 요소 참조
+            const animalsContainer = document.getElementById('animals-container');
+            const remainingCount = document.getElementById('remaining-count');
+            const gradeBtn = document.getElementById('grade-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultCard = document.getElementById('result-card');
+            const scoreBar = document.getElementById('score-bar');
+            const correctCount = document.getElementById('correct-count');
+            const incorrectCount = document.getElementById('incorrect-count');
+            const resultMessage = document.getElementById('result-message');
+            const continueBtn = document.getElementById('continue-btn');
+            
+            // 동물 순서 섞기
+            const shuffledAnimals = [...animals].sort(() => Math.random() - 0.5);
+            
+            // 동물 카드 색상 배열
+            const cardColors = [
+                { bg: '#ffebee', border: '#ffcdd2' },
+                { bg: '#e8f5e9', border: '#c8e6c9' },
+                { bg: '#e3f2fd', border: '#bbdefb' },
+                { bg: '#fff3e0', border: '#ffe0b2' },
+                { bg: '#f3e5f5', border: '#e1bee7' },
+                { bg: '#e0f7fa', border: '#b2ebf2' },
+                { bg: '#f1f8e9', border: '#dcedc8' },
+                { bg: '#fce4ec', border: '#f8bbd0' },
+                { bg: '#e8eaf6', border: '#c5cae9' }
+            ];
+            
+            // 동물 요소 생성
+            function createAnimalElements(animalsList) {
+                animalsContainer.innerHTML = '';
+                
+                animalsList.forEach((animal, index) => {
+                    const animalElement = document.createElement('div');
+                    const colorIndex = index % cardColors.length;
+                    
+                    animalElement.className = 'animal-item draggable text-center cursor-grab flex flex-col items-center justify-center';
+                    animalElement.style.backgroundColor = cardColors[colorIndex].bg;
+                    animalElement.style.borderColor = cardColors[colorIndex].border;
+                    animalElement.setAttribute('draggable', 'true');
+                    animalElement.setAttribute('data-id', animal.id);
+                    animalElement.setAttribute('data-category', animal.category);
+                    
+                    animalElement.innerHTML = `
+                        <span class="text-4xl mb-1">${animal.emoji}</span>
+                        <span class="font-medium text-sm">${animal.name}</span>
+                    `;
+                    
+                    animalElement.addEventListener('dragstart', dragStart);
+                    animalsContainer.appendChild(animalElement);
+                });
+            }
+            
+            // 초기 동물 요소 생성
+            createAnimalElements(shuffledAnimals);
+
+            // 드래그 앤 드롭 이벤트 핸들러
+            let draggedItem = null;
+
+            function dragStart(e) {
+                // 채점 후에는 드래그 불가
+                if (gameState.graded) {
+                    e.preventDefault();
+                    return false;
+                }
+                
+                draggedItem = this;
+                setTimeout(() => {
+                    this.classList.add('dragging');
+                    this.style.opacity = '0.4';
+                }, 0);
+                
+                e.dataTransfer.setData('text/plain', this.getAttribute('data-id'));
+            }
+
+            // 버킷에 이벤트 리스너 추가
+            const buckets = document.querySelectorAll('.bucket');
+            buckets.forEach(bucket => {
+                bucket.addEventListener('dragover', dragOver);
+                bucket.addEventListener('dragenter', dragEnter);
+                bucket.addEventListener('dragleave', dragLeave);
+                bucket.addEventListener('drop', drop);
+            });
+
+            function dragOver(e) {
+                // 채점 후에는 드래그 불가
+                if (gameState.graded) {
+                    return;
+                }
+                e.preventDefault();
+            }
+
+            function dragEnter(e) {
+                // 채점 후에는 드래그 불가
+                if (gameState.graded) {
+                    return;
+                }
+                e.preventDefault();
+                this.classList.add('drag-over');
+            }
+
+            function dragLeave() {
+                // 채점 후에는 드래그 불가
+                if (gameState.graded) {
+                    return;
+                }
+                this.classList.remove('drag-over');
+            }
+
+            function drop(e) {
+                // 채점 후에는 드래그 불가
+                if (gameState.graded) {
+                    return;
+                }
+                
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                
+                const animalId = e.dataTransfer.getData('text/plain');
+                const animalElement = document.querySelector(`[data-id="${animalId}"]`);
+                
+                if (animalElement) {
+                    const animalCategory = animalElement.getAttribute('data-category');
+                    const bucketId = this.id;
+                    
+                    // 버킷에 추가
+                    const bucketItems = this.querySelector('.bucket-items');
+                    bucketItems.appendChild(animalElement);
+                    animalElement.style.opacity = '1';
+                    animalElement.classList.remove('dragging');
+                    
+                    // 게임 상태 업데이트
+                    gameState.remainingAnimals--;
+                    remainingCount.textContent = gameState.remainingAnimals;
+                    
+                    // 분류된 동물 정보 저장
+                    const animalData = animals.find(a => a.id == animalId);
+                    gameState.classifiedAnimals.push({
+                        id: animalId,
+                        name: animalData.name,
+                        category: animalData.category,
+                        placedCategory: bucketId,
+                        element: animalElement
+                    });
+                    
+                    // 채점 버튼 활성화 여부 확인
+                    if (gameState.remainingAnimals === 0) {
+                        gradeBtn.classList.remove('btn-disabled');
+                        showFeedback('모든 동물을 분류했습니다! 채점 버튼을 눌러 결과를 확인하세요.', 'bg-indigo-100 text-indigo-800');
+                    }
+                }
+            }
+
+            // 채점 버튼 이벤트
+            gradeBtn.addEventListener('click', gradeAnswers);
+            
+            function gradeAnswers() {
+                if (gameState.remainingAnimals > 0 || gameState.graded) return;
+                
+                let correctCount = 0;
+                let incorrectCount = 0;
+                
+                // 각 동물의 정답 확인
+                gameState.classifiedAnimals.forEach(animal => {
+                    const isCorrect = animal.category === animal.placedCategory;
+                    
+                    if (isCorrect) {
+                        correctCount++;
+                        animal.element.classList.add('correct');
+                        animal.element.classList.add('graded');
+                    } else {
+                        incorrectCount++;
+                        animal.element.classList.add('incorrect');
+                        animal.element.classList.add('graded');
+                    }
+                    
+                    // 드래그 기능 제거
+                    animal.element.setAttribute('draggable', 'false');
+                    animal.element.classList.remove('draggable');
+                    animal.element.style.cursor = 'default';
+                });
+                
+                // 결과 표시
+                const totalAnimals = gameState.totalAnimals;
+                const scorePercentage = Math.round((correctCount / totalAnimals) * 100);
+                
+                document.getElementById('correct-count').textContent = correctCount;
+                document.getElementById('incorrect-count').textContent = incorrectCount;
+                document.getElementById('score-bar').style.width = `${scorePercentage}%`;
+                document.getElementById('score-bar').nextElementSibling.textContent = `${scorePercentage}%`;
+                
+                // 결과 메시지 설정
+                let message = '';
+                if (scorePercentage === 100) {
+                    message = '완벽해요! 모든 동물을 올바르게 분류했습니다! 🎉';
+                    createConfetti(50);
+                } else if (scorePercentage >= 80) {
+                    message = '훌륭해요! 대부분의 동물을 올바르게 분류했습니다! 👏';
+                    createConfetti(30);
+                } else if (scorePercentage >= 60) {
+                    message = '잘했어요! 더 공부하면 더 잘할 수 있을 거예요! 👍';
+                    createConfetti(15);
+                } else if (scorePercentage >= 40) {
+                    message = '좋은 시도였어요! 다시 한번 도전해보세요! 💪';
+                } else {
+                    message = '괜찮아요! 실패는 성공의 어머니입니다. 다시 도전해보세요! 🌱';
+                }
+                
+                resultMessage.textContent = message;
+                
+                // 결과 카드 표시
+                resultCard.classList.remove('hidden');
+                setTimeout(() => {
+                    resultCard.classList.add('show');
+                }, 100);
+                
+                // 게임 상태 업데이트
+                gameState.graded = true;
+                
+                // 채점 버튼 비활성화
+                gradeBtn.classList.add('btn-disabled');
+                
+                // 피드백 표시
+                showFeedback('채점이 완료되었습니다! 틀린 동물은 빨간색, 맞은 동물은 초록색으로 표시됩니다.', 'bg-purple-100 text-purple-800');
+            }
+            
+            // 계속하기 버튼 이벤트
+            continueBtn.addEventListener('click', continueGame);
+            
+            function continueGame() {
+                // 결과 카드 숨기기
+                resultCard.classList.remove('show');
+                setTimeout(() => {
+                    resultCard.classList.add('hidden');
+                }, 500);
+                
+                // 틀린 동물만 원래 위치로 돌려보내기
+                const incorrectAnimals = gameState.classifiedAnimals.filter(animal => 
+                    animal.category !== animal.placedCategory
+                );
+                
+                incorrectAnimals.forEach(animal => {
+                    animal.element.classList.remove('incorrect');
+                    animal.element.classList.remove('graded');
+                    animalsContainer.appendChild(animal.element);
+                    animal.element.setAttribute('draggable', 'true');
+                    animal.element.classList.add('draggable');
+                    animal.element.style.cursor = 'grab';
+                });
+                
+                // 게임 상태 업데이트
+                gameState.remainingAnimals = incorrectAnimals.length;
+                remainingCount.textContent = gameState.remainingAnimals;
+                
+                // 분류된 동물 목록 업데이트
+                gameState.classifiedAnimals = gameState.classifiedAnimals.filter(animal => 
+                    animal.category === animal.placedCategory
+                );
+                
+                // 채점 상태 초기화
+                gameState.graded = false;
+                
+                // 채점 버튼 상태 업데이트
+                if (gameState.remainingAnimals === 0) {
+                    gradeBtn.classList.remove('btn-disabled');
+                } else {
+                    gradeBtn.classList.add('btn-disabled');
+                    showFeedback('틀린 동물들을 다시 분류해보세요!', 'bg-blue-100 text-blue-800');
+                }
+            }
+
+            // 게임 리셋
+            resetBtn.addEventListener('click', resetGame);
+            
+            function resetGame() {
+                // 게임 상태 초기화
+                gameState = {
+                    totalAnimals: animals.length,
+                    remainingAnimals: animals.length,
+                    classifiedAnimals: [],
+                    graded: false
+                };
+                
+                // UI 초기화
+                remainingCount.textContent = gameState.totalAnimals;
+                gradeBtn.classList.add('btn-disabled');
+                
+                // 결과 카드 숨기기
+                resultCard.classList.remove('show');
+                setTimeout(() => {
+                    resultCard.classList.add('hidden');
+                }, 500);
+                
+                // 동물 요소 초기화
+                document.querySelectorAll('.bucket-items').forEach(bucket => {
+                    bucket.innerHTML = '';
+                });
+                
+                // 동물 요소 다시 생성
+                const newShuffledAnimals = [...animals].sort(() => Math.random() - 0.5);
+                createAnimalElements(newShuffledAnimals);
+                
+                showFeedback('게임이 초기화되었습니다!', 'bg-blue-100 text-blue-800');
+            }
+
+            // 피드백 표시 함수
+            function showFeedback(message, className) {
+                const feedback = document.getElementById('feedback');
+                feedback.textContent = message;
+                feedback.className = 'feedback p-3 rounded-lg text-center font-bold ' + className;
+                feedback.classList.add('show');
+                
+                setTimeout(() => {
+                    feedback.classList.remove('show');
+                }, 5000);
+            }
+
+            // 색종이 효과
+            function createConfetti(count) {
+                const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff9aa2', '#ffb7b2', '#ffdac1', '#e2f0cb', '#b5ead7', '#c7ceea'];
+                
+                for (let i = 0; i < count; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = `${Math.random() * 100}%`;
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // 애니메이션 종료 후 제거
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9689daffd76203cc',t:'MTc1NDA5ODcwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
